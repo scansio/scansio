@@ -1,0 +1,11 @@
+# Optional: for local container runs, or a Dokploy "Compose" service.
+# A plain Dokploy Application built from the Dockerfile is simpler (see DEPLOY.md).
+services:
+  web:
+    build:
+      context: .
+      args:
+        SITE_URL: ${SITE_URL:-https://emmanuel-paul-elom.fasthotspot.net}
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8080}:8080"

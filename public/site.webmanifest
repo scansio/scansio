@@ -1,0 +1,13 @@
+{
+  "name": "Emmanuel Paul Elom",
+  "short_name": "scansio",
+  "description": "Portfolio of Emmanuel Paul Elom, full-stack software engineer.",
+  "start_url": "/",
+  "display": "minimal-ui",
+  "background_color": "#05070d",
+  "theme_color": "#05070d",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

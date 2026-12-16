@@ -1,0 +1,16 @@
+---
+interface Props {
+  index: string;
+  label: string;
+  title: string;
+  id: string;
+}
+
+const { index, label, title, id } = Astro.props;
+---
+
+<header class="section-head" data-reveal>
+  <p class="section-head__index mono">{index} / {label}</p>
+  <h2 id={id}>{title}</h2>
+  <slot />
+</header>

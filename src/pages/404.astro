@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Page not found · Emmanuel Paul Elom" description="That page does not exist." noindex>
+  <main id="main" class="wrap" style="min-height:100vh;display:grid;align-content:center;gap:1.25rem;padding-block:4rem">
+    <p class="mono" style="color:var(--accent)">404 / No signal</p>
+    <h1 style="font-size:clamp(2.5rem,8vw,5rem);letter-spacing:-0.05em">Nothing at this address.</h1>
+    <p style="color:var(--text-soft);max-width:34rem">The link may be old, or the page may have moved. The portfolio is one page, so everything is a short scroll from the top.</p>
+    <p><a class="btn btn--primary" href="/"><Icon name="arrow" />Back to the portfolio</a></p>
+  </main>
+</Base>

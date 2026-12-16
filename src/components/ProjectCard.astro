@@ -1,0 +1,139 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { Project, ActionKind } from '../data/site';
+
+interface Props {
+  project: Project;
+  index: number;
+}
+
+const { project, index } = Astro.props;
+const headingId = `project-${project.slug}`;
+
+const iconFor: Record<ActionKind, 'external' | 'github' | 'store' | 'download' | 'package' | 'docs'> = {
+  live: 'external',
+  source: 'github',
+  store: 'store',
+  download: 'download',
+  package: 'package',
+  docs: 'docs',
+};
+---
+
+<li>
+  <article class="project" aria-labelledby={headingId} data-reveal data-glow>
+    <div class="project__media">
+      {
+        project.image ? (
+          <figure class="frame">
+            <div class="frame__bar" aria-hidden="true">
+              <span class="frame__dots">
+                <span />
+                <span />
+                <span />
+              </span>
+              <span class="frame__host">{project.host}</span>
+            </div>
+            <div class="frame__shot">
+              <Image
+                src={project.image}
+                alt={project.imageAlt ?? `${project.name} screenshot`}
+                widths={[480, 760, 1120]}
+                sizes="(max-width: 900px) 92vw, 560px"
+                format="webp"
+                quality={78}
+                loading={index === 0 ? 'eager' : 'lazy'}
+              />
+              {project.preview && (
+                <div class="frame__launch">
+                  <button
+                    type="button"
+                    class="btn"
+                    data-preview-url={project.preview.url}
+                    data-preview-title={project.preview.title}
+                    aria-haspopup="dialog"
+                    hidden
+                  >
+                    <Icon name="play" />
+                    Launch live preview
+                    <span class="sr-only"> of {project.name}</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </figure>
+        ) : (
+          project.flow && (
+            <div class="flow">
+              <p class="mono">{project.flow.label}</p>
+              <ol>
+                {project.flow.steps.map((step) => (
+                  <li>{step}</li>
+                ))}
+              </ol>
+              <p class="flow__note">Diagram of the product’s pipeline. There is no public site to show.</p>
+            </div>
+          )
+        )
+      }
+    </div>
+
+    <div class="project__body">
+      <p class="project__meta mono">
+        <span>{String(index + 1).padStart(2, '0')}</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>{project.context}</span>
+        <span class="dot" aria-hidden="true"></span>
+        <span>{project.period}</span>
+      </p>
+      <h3 id={headingId}>{project.name}</h3>
+      <p class="project__tagline">{project.tagline}</p>
+      <p class="project__summary">{project.summary}</p>
+
+      <dl class="facts">
+        <div>
+          <dt class="mono">Role</dt>
+          <dd>{project.role}</dd>
+        </div>
+        <div>
+          <dt class="mono">Outcomes</dt>
+          <dd>
+            <ul class="outcomes">
+              {project.outcomes.map((outcome) => (
+                <li>{outcome}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+        <div>
+          <dt class="mono">Built with</dt>
+          <dd>
+            <ul class="chips">
+              {project.tech.map((tech) => (
+                <li>{tech}</li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      </dl>
+
+      {
+        project.actions.length > 0 && (
+          <ul class="project__actions">
+            {project.actions.map((action, i) => (
+              <li>
+                <a class:list={['btn', { 'btn--primary': i === 0 }]} href={action.href} target="_blank" rel="noopener noreferrer">
+                  <Icon name={iconFor[action.kind]} />
+                  {action.label}
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      {project.sourceNote && <p class="project__note">{project.sourceNote}</p>}
+    </div>
+  </article>
+</li>
