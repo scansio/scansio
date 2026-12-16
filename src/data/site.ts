@@ -77,7 +77,7 @@ export const profile = {
   location: 'Abakaliki, Nigeria',
   // Meta description, also reused as the Open Graph description.
   description:
-    'Emmanuel Paul Elom (scansio) is a full-stack software engineer who ships web, mobile and desktop products end to end: Nodpack, Fasthotspot, ReblendJS and 43 merged pull requests in the Servo browser engine.',
+    'Emmanuel Paul Elom (scansio) is a full-stack software engineer with 5+ years of experience who ships web, mobile and desktop products end to end: Nodpack, Fasthotspot, ReblendJS and 43 merged pull requests in the Servo browser engine.',
   intro:
     'I build products end to end: the web app, the mobile and desktop clients, and the infrastructure they run on. Right now that means a mobile CRM at Protomated, a hotspot billing platform of my own, and open-source work from a UI library to the Servo browser engine.',
   availability: 'Open to new projects',
@@ -88,10 +88,10 @@ export const profile = {
 
 /** Headline numbers. Sources: GitHub search API and the npm registry, Dec 2026. */
 export const signals = [
+  { value: '5+', label: 'years of professional experience' },
   { value: '43', label: 'pull requests merged into Servo' },
   { value: '120', label: 'ReblendJS releases on npm' },
   { value: '3', label: 'platforms shipped: web, mobile, desktop' },
-  { value: '2019', label: 'on GitHub since' },
 ];
 
 export const nav = [
