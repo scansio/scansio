@@ -29,6 +29,8 @@ upstream   Servo browser engine, in Rust
 |---|---|---|---|
 | **Nodpack** | Mobile CRM for Twenty: voice debriefs, calls and texts that log themselves, offline sync | Primary engineer at Protomated | [Site](https://nodpack.com) · [App Store](https://apps.apple.com/us/app/nodpack-sales-calls-crm/id6842935462) · [Google Play](https://play.google.com/store/apps/details?id=com.protomated.nodpack) |
 | **Fasthotspot** | Multi-tenant hotspot billing SaaS for MikroTik routers, with desktop and mobile apps | Creator, sole engineer | [Site](https://fasthotspot.net) · [Companion site](https://fasthotspot.com.ng) · [Downloads](https://github.com/scansio/fasthotspot-release/releases) |
+| **Fastro** | On-demand delivery across Nigeria: one app for customers, vendors and riders, plus an admin console | Primary engineer | [Site](https://fastroapp.com) · [App Store](https://apps.apple.com/us/app/fastro-delivery/id6809233846) · [Google Play](https://play.google.com/store/apps/details?id=com.fastro.ng) |
+| **Dfreddies** | P2P gift card and crypto marketplace for Nigeria: mobile app, merchant and admin dashboards | Engineer in a team of two | [Site](https://dfreddiestechnology.com) |
 | **LegalContext** | AI intake and client operations for solo and small law firms | Software engineer at Protomated | [Site](https://legalctx.com) |
 | **Enrichmatic** | Bulk email verification, pay as you go | Software engineer at Protomated | [Site](https://enrichmatic.com) |
 

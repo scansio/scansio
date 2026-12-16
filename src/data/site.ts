@@ -10,6 +10,8 @@ import type { ImageMetadata } from 'astro';
 
 import fasthotspotShot from '../assets/projects/fasthotspot.png';
 import nodpackShot from '../assets/projects/nodpack.png';
+import fastroShot from '../assets/projects/fastro.png';
+import dfreddiesShot from '../assets/projects/dfreddies.png';
 import legalcontextShot from '../assets/projects/legalcontext.png';
 import enrichmaticShot from '../assets/projects/enrichmatic.png';
 
@@ -159,6 +161,57 @@ export const projects: Project[] = [
     sourceNote: 'Platform source is private. fasthotspot.com.ng is its companion site.',
   },
   {
+    slug: 'fastro',
+    name: 'Fastro',
+    tagline: 'On-demand delivery across Nigeria',
+    summary:
+      'A delivery platform that connects customers with local vendors for food, groceries, pharmacy and more. One mobile app serves customers, vendors and riders, with the role switched in-app, and operators run the platform from a web admin console.',
+    // Local git history: 745 of 758 commits, Apr 2026 – Dec 2026.
+    role: 'Primary engineer. I wrote most of the monorepo: the Expo mobile app, the Next.js API and admin console, the background worker and the deployment scripts.',
+    period: 'Apr 2026 – present',
+    context: 'Fastro',
+    tech: ['Expo', 'React Native', 'Next.js 16', 'tRPC', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'Redis', 'Paystack', 'Google Maps'],
+    outcomes: [
+      'Live on the App Store and Google Play, in public beta.',
+      'Paystack payments split three ways between vendor, rider and platform, with weekly batched payouts.',
+      'Dispatch offers each order to nearby riders in turn and escalates to an admin if nobody accepts.',
+      'Live rider tracking with ETAs, and identity verification for riders and vendors.',
+    ],
+    actions: [
+      { label: 'Visit fastroapp.com', href: 'https://fastroapp.com', kind: 'live' },
+      { label: 'App Store', href: 'https://apps.apple.com/us/app/fastro-delivery/id6809233846', kind: 'store' },
+      { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.fastro.ng', kind: 'store' },
+    ],
+    image: fastroShot,
+    imageAlt: 'The Fastro landing page: “Everything you need, delivered fast.”',
+    host: 'fastroapp.com',
+    // fastroapp.com sends `frame-ancestors 'none'`, so it gets a card, not an iframe.
+    sourceNote: 'Source is private.',
+  },
+  {
+    slug: 'dfreddies',
+    name: 'Dfreddies',
+    tagline: 'P2P gift card and crypto marketplace',
+    summary:
+      'A marketplace for the Nigerian market where users buy and sell gift cards and crypto against merchants, settled in Naira. It has three surfaces: a buyer and seller mobile app, a merchant dashboard and an admin dashboard.',
+    // Local git history, all branches: 224 of 257 commits, Apr – Jun 2026.
+    role: 'Engineer in a team of two. I wrote most of the commits, across the Expo mobile app, the shared tRPC API and database layer, the admin and merchant dashboards, and the Android release scripts.',
+    period: 'Apr 2026 – Jun 2026',
+    context: 'Dfreddies',
+    tech: ['Expo', 'React Native', 'Next.js 15', 'tRPC', 'TypeScript', 'PostgreSQL', 'Drizzle ORM', 'better-auth', 'Cloudflare R2', 'Dokploy'],
+    outcomes: [
+      'Landing site and merchant dashboard are live.',
+      'Balances are whole-number points in a double-entry ledger; Naira appears only at top-up and withdrawal, each with a saved rate.',
+      'Wallet changes run under serializable isolation with idempotency keys, tested by firing 50 concurrent debits at one account.',
+    ],
+    actions: [{ label: 'Visit dfreddiestechnology.com', href: 'https://dfreddiestechnology.com', kind: 'live' }],
+    image: dfreddiesShot,
+    imageAlt: 'The Dfreddies landing page: “Buy & sell gift cards and crypto with ease”.',
+    host: 'dfreddiestechnology.com',
+    preview: { url: 'https://dfreddiestechnology.com', title: 'Dfreddies' },
+    sourceNote: 'Source is private.',
+  },
+  {
     slug: 'legalcontext',
     name: 'LegalContext',
     tagline: 'AI intake and client operations for small law firms',
@@ -287,7 +340,7 @@ export const experience: Role[] = [
     place: 'Remote',
     summary: 'Web and mobile products in fintech, education and delivery.',
     points: [
-      'Built and released Android apps including RestartU (scholarships and courses), Fastro (on-demand delivery) and GoGrab.',
+      'Built and released Android apps including RestartU (scholarships and courses) and GoGrab.',
       'Contributed to the AfricSpend fintech backend and its Android releases.',
     ],
     stack: ['React Native', 'React', 'Node.js', 'PHP', 'PostgreSQL', 'MongoDB'],
@@ -298,7 +351,6 @@ export const experience: Role[] = [
 export const shipped = [
   { name: 'RestartU', note: 'Scholarships, courses and certification, by The5School', href: 'https://github.com/scansio/RestartU-release' },
   { name: 'AfricSpend', note: 'Fintech: wallets, withdrawals and bill payments', href: 'https://github.com/scansio/AfricSpend-release' },
-  { name: 'Fastro', note: 'On-demand delivery from local vendors', href: 'https://github.com/fastroloc/Fastro-releases' },
   { name: 'GoGrab', note: 'Android app, staging releases', href: 'https://github.com/scansio/gograb-release' },
 ];
 
